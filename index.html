@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shift 符號練習小站</title>
 <meta name="description" content="給國小中年級的鍵盤符號練習：Shift、大寫字母、@、電子郵件與網址。">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261108b">
 </head>
 <body>
 <header class="top">
@@ -31,7 +31,7 @@
 <main id="menu" class="menu" hidden>
   <div class="who" id="who"><span id="whoTxt"></span> <button id="logout" class="ghost">換人</button></div>
   <div class="grid" id="grid"></div>
-  <p class="foot">進度只存在這台電腦的瀏覽器裡。要換電腦或清除，直接清掉瀏覽器資料即可。</p>
+  <p class="foot" id="foot"></p>
 </main>
 
 <!-- 遊戲 -->
@@ -39,6 +39,7 @@
   <div class="bar">
     <button id="back" class="ghost">← 回選單</button>
     <div class="ttl" id="ttl"></div>
+    <div class="clock" id="clock"></div>
     <label class="opt"><input type="checkbox" id="showhint" checked> 鍵盤提示</label>
     <label class="opt"><input type="checkbox" id="snd" checked> 音效</label>
   </div>
@@ -46,6 +47,7 @@
   <div class="word" id="word"></div>
   <div class="desc" id="desc"></div>
   <div class="msg" id="msg"></div>
+  <button type="button" class="ghost skip" id="skip" hidden>這題太難，跳過 →</button>
   <div class="caps" id="caps" hidden>大寫鎖定亮著，按一下 Caps Lock 把它關掉</div>
   <div class="kb" id="kb"></div>
   <div class="tip" id="tip"></div>
@@ -53,8 +55,8 @@
 
 <div class="overlay" id="ov"><div class="card" id="card"></div></div>
 
-<script src="config.js"></script>
-<script src="levels.js"></script>
-<script src="game.js"></script>
+<script src="config.js?v=20261108b"></script>
+<script src="levels.js?v=20261108b"></script>
+<script src="game.js?v=20261108b"></script>
 </body>
 </html>
