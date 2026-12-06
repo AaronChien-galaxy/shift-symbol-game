@@ -60,6 +60,37 @@
       .finally(() => clearTimeout(timer));
   }
 
+  // 「我的帳號」兩關：登入後向接收端要這位同學自己的 Google／教育雲帳號，拆成幾段練習。
+  // 帳號只留在記憶體，不存 localStorage、不送回試算表（report 會略過 personal 關卡）。
+  function fetchAccounts(id) {
+    if (!hasServer()) return Promise.resolve(null);
+    const ctl = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(() => ctl && ctl.abort(), 12000);
+    return fetch(RECORD_URL + '?action=accounts&id=' + encodeURIComponent(id), ctl ? {signal:ctl.signal} : {})
+      .then(r => r.json())
+      .then(j => (j && j.ok ? j : null))
+      .catch(() => null)
+      .finally(() => clearTimeout(timer));
+  }
+  // 小老鼠前、小老鼠、後半段，最後整串；字元不在鍵盤表裡的（例如空白）先濾掉
+  function accountWords(acc) {
+    const a = [...String(acc || '').trim()].filter(c => MAP[c]).join('');
+    if (!a) return null;
+    const at = a.indexOf('@');
+    const parts = at > 0 && at < a.length - 1 ? [a.slice(0, at), '@', a.slice(at + 1)] : [];
+    return parts.length ? parts.concat([a]) : [a];
+  }
+  function setPersonal(acc) {
+    for (let k = LEVELS.length - 1; k >= 0; k--) if (LEVELS[k].personal) LEVELS.splice(k, 1);
+    if (!acc) return;
+    [['google', '我的 Google 帳號', '照著紙條，把自己的 Google 帳號分段練熟。'],
+     ['openid', '我的教育雲帳號', '照著紙條，把自己的教育雲帳號分段練熟。']].forEach(([key, title, desc]) => {
+      const w = accountWords(acc[key]);
+      if (w) LEVELS.push({id:'acct-' + key, title, desc, personal:true,
+        tip:'先看黃色的鍵，慢慢打；打完對一下紙條。', make:() => w.slice()});
+    });
+  }
+
   function setFoot(t) { $('foot').textContent = t; }
 
   function buildMenu() {
@@ -83,7 +114,7 @@
       const card = document.createElement('div'); card.className = 'lv' + (i === rec.li ? ' rec' : '');
       const mkSpan = (cls, t) => { const s = document.createElement('span'); s.className = cls; s.textContent = t; card.appendChild(s); };
       if (i === rec.li) mkSpan('badge', '👉 建議先練這關');
-      mkSpan('n', '第 ' + (i + 1) + ' 關');
+      mkSpan('n', lv.personal ? '我的帳號' : '第 ' + (i + 1) + ' 關');
       mkSpan('t', lv.title);
       mkSpan('d', lv.desc);
       const row = document.createElement('div'); row.className = 'sets';
@@ -216,6 +247,7 @@
     if (!attempt || attempt.sent) return;
     attempt.sent = true;
     const lv = cur();
+    if (lv.personal) return;   // 個人帳號關：不記錄、不送出
     const d = {id:uid, level:lv.id, title:lv.title, set:si, done, mistakes, stars:stars || 0,
           seconds:elapsed(), progress:qi + '/' + units.length,
           mode:lv.quiz ? 'adaptive' : 'practice', accuracy:accuracy(lv.quiz ? ad.chars : done ? totalChars : typedSoFar())};
@@ -250,7 +282,7 @@
       totalChars = units.reduce((n, u) => n + u.length, 0);
     }
     $('menu').hidden = true; $('play').hidden = false; $('ov').classList.remove('show');
-    $('ttl').textContent = lv.quiz ? lv.title : '第 ' + (i + 1) + ' 關　' + lv.title + (lv.sets ? '　第 ' + (s + 1) + ' 組' : '');
+    $('ttl').textContent = lv.quiz || lv.personal ? lv.title : '第 ' + (i + 1) + ' 關　' + lv.title + (lv.sets ? '　第 ' + (s + 1) + ' 組' : '');
     $('tip').textContent = lv.tip || '';
     say('');
     render();
@@ -434,6 +466,12 @@
     $('whoTxt').textContent = id ? '目前登入：' + id : '訪客（不記錄成績）';
     best = id ? load(id) : {};
     quizBest = null;
+    setPersonal(null);
+    if (id) fetchAccounts(id).then(j => {
+      if (uid !== id || !j) return;
+      setPersonal(j);
+      if (!playing) buildMenu();
+    });
     if (id) try { quizBest = JSON.parse(localStorage.getItem(KEY + id + '.quiz2')); } catch (e) {}
     // 挑戰的起點要看雲端紀錄，讀完（或讀不到）才能開始
     progressReady = !id || !hasServer();
