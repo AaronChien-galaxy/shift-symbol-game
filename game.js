@@ -78,7 +78,10 @@
     if (!a) return null;
     const at = a.indexOf('@');
     const parts = at > 0 && at < a.length - 1 ? [a.slice(0, at), '@', a.slice(at + 1)] : [];
-    return parts.length ? parts.concat([a]) : [a];
+    if (parts.length) return parts.concat([a]);
+    // 沒有小老鼠的（教育雲帳號）：英文、數字、整串，再練密碼會用到的 #（不放密碼本身）
+    const m = /^([A-Za-z]+)(\d+)$/.exec(a);
+    return (m ? [m[1], m[2]] : []).concat([a, '#', a + '#']);
   }
   function setPersonal(acc) {
     for (let k = LEVELS.length - 1; k >= 0; k--) if (LEVELS[k].personal) LEVELS.splice(k, 1);
