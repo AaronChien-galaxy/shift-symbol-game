@@ -500,7 +500,7 @@
   $('lf').onsubmit = e => {
     e.preventDefault();
     const v = $('sid').value.trim();
-    if (!/^\d{5}$/.test(v)) { $('loginMsg').textContent = '要打 5 個數字喔，例如 30205'; return; }
+    if (!/^\d{5}$/.test(v)) { $('loginMsg').textContent = '要打 5 個數字喔，例如 5 號打 13105'; return; }
     enter(v);
   };
   $('sid').oninput = e => { e.target.value = e.target.value.replace(/\D/g, ''); };
