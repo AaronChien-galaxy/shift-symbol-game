@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小畫家第 1 節：照藍圖蓋房子</title>
+<!-- 風格庫第 8 種：工程藍圖亮底。概念句：「用小畫家畫圖」被畫成「照藍圖蓋房子」：形狀＝零件、編號＝施工順序、橘色標記＝要修改的地方、圖框標題欄＝驗收標準。
+     操作：←／→ 或點畫面右半、左半翻頁。網址後加 #5 直接開第 5 頁。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=IBM+Plex+Mono:wght@600&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:#DDE4EC}
+  body{display:grid;place-items:center}
+  .stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:#fff;overflow:hidden;cursor:pointer}
+  .slide{display:none;width:100%;height:100%}
+  .slide.on{display:block}
+  svg text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;fill:#0F2A4A}
+  svg .b{font-weight:900}
+  svg .m{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:600}
+  svg .w{fill:#fff}
+  svg .o{fill:#B64708}
+  html:not(.js) body{display:block}
+  html:not(.js) .stage{width:100%;aspect-ratio:auto}
+  html:not(.js) .slide{display:block;height:auto}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="簡報：照藍圖蓋房子">
+
+<!-- 1 封面 -->
+<svg class="slide on" viewBox="0 0 1600 900" role="img" aria-label="封面：照藍圖蓋房子。一棟由矩形、三角形、圓形組成的房子藍圖">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="100" y="260" font-size="108">照藍圖</text>
+  <text class="b" x="100" y="390" font-size="108">蓋房子</text>
+  <text x="104" y="500" font-size="44">大大的圖，</text>
+  <text x="104" y="572" font-size="44">是很多<tspan class="b o">小形狀</tspan>拼起來的。</text>
+
+  <!-- 房子藍圖 -->
+  <g fill="none" stroke="#0F2A4A" stroke-width="7" stroke-linejoin="round">
+    <rect x="780" y="400" width="520" height="320"/>
+    <path d="M740 400 L1040 170 L1340 400 Z"/>
+    <rect x="990" y="540" width="110" height="180"/>
+    <rect x="830" y="470" width="110" height="110"/>
+    <rect x="1140" y="470" width="110" height="110"/>
+    <circle cx="1440" cy="180" r="70"/>
+  </g>
+  <!-- 尺寸線 -->
+  <g stroke="#6B86A8" stroke-width="3" fill="none">
+    <path d="M780 740 V790 M1300 740 V790 M780 772 H1300"/>
+    <path d="M1320 400 H1400 M1320 720 H1400 M1382 400 V720"/>
+  </g>
+  <text class="b" x="1040" y="832" text-anchor="middle" font-size="36">矩形</text>
+  <text class="b" x="1452" y="572" text-anchor="middle" font-size="36">矩形</text>
+  <path d="M900 275 L800 190" stroke="#6B86A8" stroke-width="3"/>
+  <text class="b" x="780" y="172" text-anchor="middle" font-size="36">三角形</text>
+  <text class="b" x="1440" y="300" text-anchor="middle" font-size="36">圓形</text>
+
+  <!-- 標題欄 -->
+  <g stroke="#0F2A4A" stroke-width="4" fill="none">
+    <path d="M28 760 H620 V872 M240 760 V872"/>
+  </g>
+  <text x="134" y="830" text-anchor="middle" font-size="34">三年級電腦</text>
+  <text class="b" x="430" y="830" text-anchor="middle" font-size="34">小畫家 第 1 節</text>
+</svg>
+
+<svg class="slide" viewBox="0 0 1600 900" role="img" aria-label="拆拆看：房子裡藏了幾個形狀">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="90" y="136" font-size="72">拆拆看：藏了幾個形狀？</text>
+  <g stroke="#0F2A4A" stroke-width="7" stroke-linejoin="round">
+    <rect x="450" y="450" width="560" height="320" fill="none"/>
+    <path d="M405 450 L730 210 L1055 450 Z" fill="none"/>
+    <rect x="670" y="580" width="120" height="190" fill="none"/>
+    <rect x="500" y="515" width="115" height="115" fill="none"/>
+    <rect x="845" y="515" width="115" height="115" fill="none"/>
+    <circle cx="1260" cy="290" r="90" fill="none"/>
+  </g>
+  <text x="90" y="220" font-size="44">用手指指看</text>
+</svg>
+
+<svg class="slide" viewBox="0 0 1600 900" role="img" aria-label="答案：一共六個形狀">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="90" y="136" font-size="72">一共 6 個形狀</text>
+  <g stroke="#0F2A4A" stroke-width="7" stroke-linejoin="round">
+    <rect x="450" y="450" width="560" height="320" fill="#DCE8F6"/>
+    <path d="M405 450 L730 210 L1055 450 Z" fill="#FFD2B5"/>
+    <rect x="670" y="580" width="120" height="190" fill="#C9D6E8"/>
+    <rect x="500" y="515" width="115" height="115" fill="#fff"/>
+    <rect x="845" y="515" width="115" height="115" fill="#fff"/>
+    <circle cx="1260" cy="290" r="90" fill="#FFE08A"/>
+  </g>
+  <circle cx="450" cy="770" r="34" fill="#0F2A4A"/><text class="m w" x="450" y="783" text-anchor="middle" font-size="38">1</text>
+  <circle cx="730" cy="210" r="34" fill="#0F2A4A"/><text class="m w" x="730" y="223" text-anchor="middle" font-size="38">2</text>
+  <circle cx="730" cy="580" r="34" fill="#0F2A4A"/><text class="m w" x="730" y="593" text-anchor="middle" font-size="38">3</text>
+  <circle cx="500" cy="515" r="34" fill="#0F2A4A"/><text class="m w" x="500" y="528" text-anchor="middle" font-size="38">4</text>
+  <circle cx="960" cy="515" r="34" fill="#0F2A4A"/><text class="m w" x="960" y="528" text-anchor="middle" font-size="38">5</text>
+  <circle cx="1260" cy="200" r="34" fill="#0F2A4A"/><text class="m w" x="1260" y="213" text-anchor="middle" font-size="38">6</text>
+  <text x="90" y="220" font-size="44">大圖拆開，就是小零件</text>
+</svg>
+
+<svg class="slide" viewBox="0 0 1600 900" role="img" aria-label="三招：選形狀拖出來、按住 Shift 畫正的、Ctrl 加 Z 回上一步">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="90" y="136" font-size="72">蓋房子只要三招</text>
+  <g stroke="#6B86A8" stroke-width="2"><path d="M90 400 H1510 M90 630 H1510"/></g>
+  <circle cx="124" cy="285" r="34" fill="#0F2A4A"/><text class="m w" x="124" y="298" text-anchor="middle" font-size="38">1</text>
+  <circle cx="124" cy="515" r="34" fill="#0F2A4A"/><text class="m w" x="124" y="528" text-anchor="middle" font-size="38">2</text>
+  <circle cx="124" cy="745" r="34" fill="#0F2A4A"/><text class="m w" x="124" y="758" text-anchor="middle" font-size="38">3</text>
+  <text class="b" x="190" y="275" font-size="52">選形狀，按住拖出來</text>
+  <text x="190" y="345" font-size="40">放開左鍵，形狀就做好了</text>
+  <rect x="1030" y="205" width="260" height="100" fill="none" stroke="#0F2A4A" stroke-width="7"/>
+  <path d="M1030 205 L1290 305" stroke="#6B86A8" stroke-width="4" stroke-dasharray="14 10"/>
+  <path d="M1290 305 l0 70 l18 -18 l14 30 l18 -9 l-14 -29 l26 -2 Z" fill="#0F2A4A"/>
+  <text class="b" x="190" y="505" font-size="52">按住 Shift，畫出正的</text>
+  <text x="190" y="575" font-size="40">正圓形、正方形</text>
+  <ellipse cx="960" cy="515" rx="130" ry="65" fill="none" stroke="#6B86A8" stroke-width="6"/>
+  <circle cx="1330" cy="515" r="85" fill="none" stroke="#0F2A4A" stroke-width="7"/>
+  <path d="M1120 515 H1200 M1180 495 L1204 515 L1180 535" fill="none" stroke="#F26B21" stroke-width="8"/>
+  <text class="b o" x="190" y="735" font-size="52">Ctrl ＋ Z，回上一步</text>
+  <text x="190" y="805" font-size="40">畫錯不用怕</text>
+  <g fill="none" stroke="#F26B21" stroke-width="6" stroke-dasharray="18 10"><rect x="920" y="685" width="190" height="125"/><rect x="1160" y="685" width="130" height="125"/></g>
+  <text class="b" x="1015" y="767" text-anchor="middle" font-size="52">Ctrl</text>
+  <text class="b" x="1225" y="767" text-anchor="middle" font-size="52">Z</text>
+</svg>
+
+<!-- 4 施工順序（最擠的一頁） -->
+<svg class="slide" viewBox="0 0 1600 900" role="img" aria-label="施工順序：一屋身、二屋頂、三門、四兩扇窗、五太陽。畫錯按 Ctrl 加 Z">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="90" y="136" font-size="72">照順序蓋，一次做一步</text>
+
+  <!-- 零件表 -->
+  <g stroke="#6B86A8" stroke-width="2"><path d="M90 285 H720 M90 385 H720 M90 485 H720 M90 585 H720 M90 685 H720"/></g>
+  <g fill="#0F2A4A">
+    <circle cx="124" cy="235" r="32"/><circle cx="124" cy="335" r="32"/><circle cx="124" cy="435" r="32"/><circle cx="124" cy="535" r="32"/><circle cx="124" cy="635" r="32"/>
+  </g>
+  <g class="m" text-anchor="middle" font-size="36">
+    <text class="m w" x="124" y="248">1</text><text class="m w" x="124" y="348">2</text><text class="m w" x="124" y="448">3</text><text class="m w" x="124" y="548">4</text><text class="m w" x="124" y="648">5</text>
+  </g>
+  <g font-size="44">
+    <text class="b" x="190" y="251">屋身</text><text x="400" y="251">矩形</text>
+    <text class="b" x="190" y="351">屋頂</text><text x="400" y="351">三角形</text>
+    <text class="b" x="190" y="451">門</text><text x="400" y="451">矩形</text>
+    <text class="b" x="190" y="551">窗 2 扇</text><text x="400" y="551">按住 Shift</text>
+    <text class="b" x="190" y="651">太陽</text><text x="400" y="651">按住 Shift</text>
+  </g>
+
+  <!-- 房子與編號 -->
+  <g fill="none" stroke="#0F2A4A" stroke-width="7" stroke-linejoin="round">
+    <rect x="850" y="440" width="500" height="290"/>
+    <path d="M815 440 L1100 220 L1385 440 Z"/>
+    <rect x="1050" y="560" width="105" height="170"/>
+    <rect x="895" y="500" width="105" height="105"/>
+    <rect x="1200" y="500" width="105" height="105"/>
+    <circle cx="1450" cy="200" r="68"/>
+  </g>
+  <g fill="#0F2A4A">
+    <circle cx="850" cy="730" r="32"/><circle cx="1100" cy="220" r="32"/><circle cx="1102" cy="560" r="32"/><circle cx="895" cy="500" r="32"/><circle cx="1450" cy="132" r="32"/>
+  </g>
+  <g text-anchor="middle" font-size="36">
+    <text class="m w" x="850" y="743">1</text><text class="m w" x="1100" y="233">2</text><text class="m w" x="1102" y="573">3</text><text class="m w" x="895" y="513">4</text><text class="m w" x="1450" y="145">5</text>
+  </g>
+
+  <!-- 修改記號與驗收 -->
+  <rect x="90" y="740" width="630" height="96" fill="none" stroke="#F26B21" stroke-width="6" stroke-dasharray="18 10"/>
+  <text class="b o" x="405" y="804" text-anchor="middle" font-size="46">畫錯了：Ctrl ＋ Z</text>
+  <g stroke="#0F2A4A" stroke-width="4" fill="none"><path d="M940 872 V766 H1572 M1100 766 V872"/></g>
+  <text class="b" x="1020" y="832" text-anchor="middle" font-size="36">驗收</text>
+  <text x="1336" y="832" text-anchor="middle" font-size="36">5 個形狀以上</text>
+</svg>
+
+<svg class="slide" viewBox="0 0 1600 900" role="img" aria-label="顏色為什麼跑出去">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="90" y="136" font-size="72">糟糕！顏色為什麼跑出去？</text>
+  <rect x="90" y="190" width="1420" height="650" fill="#FFC9A3"/>
+  <path d="M1040 450 V330 H560 V670 H1040 V550" fill="none" stroke="#0F2A4A" stroke-width="9"/>
+  <text class="b" x="800" y="515" text-anchor="middle" font-size="48">我只想塗裡面</text>
+</svg>
+
+<svg class="slide" viewBox="0 0 1600 900" role="img" aria-label="找到缺口：Ctrl 加 Z、補線、再填一次">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="90" y="136" font-size="72">找缺口，封起來</text>
+  <rect x="560" y="330" width="480" height="340" fill="#FFC9A3"/>
+  <rect x="560" y="330" width="480" height="340" fill="none" stroke="#0F2A4A" stroke-width="9"/>
+  <circle cx="1040" cy="500" r="80" fill="none" stroke="#F26B21" stroke-width="7" stroke-dasharray="18 10"/>
+  <text class="b o" x="1160" y="515" font-size="44">缺口補好了</text>
+  <circle cx="244" cy="790" r="34" fill="#0F2A4A"/><text class="m w" x="244" y="803" text-anchor="middle" font-size="38">1</text>
+  <circle cx="684" cy="790" r="34" fill="#0F2A4A"/><text class="m w" x="684" y="803" text-anchor="middle" font-size="38">2</text>
+  <circle cx="1124" cy="790" r="34" fill="#0F2A4A"/><text class="m w" x="1124" y="803" text-anchor="middle" font-size="38">3</text>
+  <text class="b" x="300" y="806" font-size="46">Ctrl ＋ Z</text>
+  <text class="b" x="740" y="806" font-size="46">把線接好</text>
+  <text class="b" x="1180" y="806" font-size="46">再填色</text>
+</svg>
+
+<svg class="slide" viewBox="0 0 1600 900" role="img" aria-label="驗收：五個形狀以上、有填色。做完加樹、雲、座號。想一想畫錯按什麼">
+  <rect x="28" y="28" width="1544" height="844" fill="none" stroke="#0F2A4A" stroke-width="4"/>
+  <text class="b" x="90" y="136" font-size="72">驗收時間</text>
+  <g fill="none" stroke="#0F2A4A" stroke-width="6"><rect x="90" y="230" width="70" height="70"/><rect x="90" y="370" width="70" height="70"/></g>
+  <text class="b" x="200" y="284" font-size="56">5 個形狀以上</text>
+  <text class="b" x="200" y="424" font-size="56">有用油漆桶填色</text>
+  <text x="90" y="560" font-size="44">做完了：加一棵樹、一朵雲、你的座號</text>
+  <rect x="90" y="660" width="1420" height="150" fill="none" stroke="#F26B21" stroke-width="6" stroke-dasharray="18 10"/>
+  <text class="b o" x="800" y="755" text-anchor="middle" font-size="56">說說看：畫錯了，按什麼？</text>
+  <g transform="translate(750 20) scale(0.55)">
+  <g stroke="#0F2A4A" stroke-width="7" stroke-linejoin="round">
+    <rect x="450" y="450" width="560" height="320" fill="#DCE8F6"/>
+    <path d="M405 450 L730 210 L1055 450 Z" fill="#FFD2B5"/>
+    <rect x="670" y="580" width="120" height="190" fill="#C9D6E8"/>
+    <rect x="500" y="515" width="115" height="115" fill="#fff"/>
+    <rect x="845" y="515" width="115" height="115" fill="#fff"/>
+    <circle cx="1260" cy="290" r="90" fill="#FFE08A"/>
+  </g>
+  </g>
+</svg>
+
+</main>
+<script>
+  document.documentElement.classList.add('js');
+  (function(){
+    var s=[].slice.call(document.querySelectorAll('.slide')), i=0;
+    function go(n){ i=Math.max(0,Math.min(s.length-1,n)); s.forEach(function(e,k){e.classList.toggle('on',k===i)}); }
+    document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1)} if(e.key==='ArrowLeft'||e.key==='PageUp'){go(i-1)} });
+    document.getElementById('stage').addEventListener('click',function(e){ var r=this.getBoundingClientRect(); go(e.clientX-r.left>r.width/2?i+1:i-1); });
+    go((parseInt(location.hash.slice(1),10)||1)-1);
+  })();
+</script>
+</body>
+</html>
